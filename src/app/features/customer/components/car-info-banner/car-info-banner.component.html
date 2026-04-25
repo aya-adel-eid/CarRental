@@ -1,0 +1,32 @@
+<div class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+  <div class="bg-[#6B4423] px-5 py-4 flex justify-between items-center">
+    <div>
+      <p class="text-xs text-[#D4A574] tracking-widest uppercase mb-1">Order #{{ order().id }}</p>
+      <p class="text-base font-semibold text-[#FFF8F2]">
+        {{ order().car.name }} — {{ order().car.brand }} • {{ order().car.model }}
+      </p>
+    </div>
+    <div class="text-right">
+      <p class="text-xs text-[#D4A574] mb-1">Total price</p>
+      <p class="text-xl font-semibold text-white">${{ order().total_price }}</p>
+    </div>
+  </div>
+  <div class="grid grid-cols-4 gap-2 p-3">
+    <div class="bg-stone-50 rounded-xl px-3 py-2">
+      <p class="text-[10px] text-stone-400 uppercase mb-1">Delivery</p>
+      <p class="text-xs font-medium text-stone-800">{{ order().delivery_date | date:'mediumDate' }}</p>
+    </div>
+    <div class="bg-stone-50 rounded-xl px-3 py-2">
+      <p class="text-[10px] text-stone-400 uppercase mb-1">Receiving</p>
+      <p class="text-xs font-medium text-stone-800">{{ order().receiving_date | date:'mediumDate' }}</p>
+    </div>
+    <div class="bg-stone-50 rounded-xl px-3 py-2">
+      <p class="text-[10px] text-stone-400 uppercase mb-1">Days</p>
+      <p class="text-xs font-medium text-stone-800">{{ order().days }} days</p>
+    </div>
+    <div class="bg-stone-50 rounded-xl px-3 py-2">
+      <p class="text-[10px] text-stone-400 uppercase mb-1">Payment</p>
+      <p class="text-xs font-medium text-stone-800 capitalize">{{ order().payment_type }}</p>
+    </div>
+  </div>
+</div>

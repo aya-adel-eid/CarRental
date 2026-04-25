@@ -1,0 +1,26 @@
+<div class="flex flex-col gap-3">
+  <div class="grid grid-cols-3 gap-3">
+    <div class="bg-stone-50 rounded-xl p-3 text-center">
+      <p class="text-xs text-stone-400 uppercase mb-1">Total</p>
+      <p class="text-xl font-semibold text-stone-800">${{ installments()[0]?.order?.total_price }}</p>
+    </div>
+    <div class="bg-stone-50 rounded-xl p-3 text-center">
+      <p class="text-xs text-stone-400 uppercase mb-1">Paid</p>
+      <p class="text-xl font-semibold text-green-700">${{ paidTotal() }}</p>
+    </div>
+    <div class="bg-stone-50 rounded-xl p-3 text-center">
+      <p class="text-xs text-stone-400 uppercase mb-1">Remaining</p>
+      <p class="text-xl font-semibold text-amber-700">${{ remaining() }}</p>
+    </div>
+  </div>
+
+  <div class="bg-stone-50 rounded-xl px-4 py-3">
+    <div class="flex justify-between mb-2">
+      <span class="text-xs text-stone-400">Payment progress</span>
+      <span class="text-xs font-medium text-stone-700">{{ paidCount() }} of {{ installments().length }} paid</span>
+    </div>
+    <div class="h-1.5 bg-stone-200 rounded-full overflow-hidden">
+      <div class="h-full bg-[#6B4423] rounded-full transition-all" [style.width.%]="progress()"></div>
+    </div>
+  </div>
+</div>

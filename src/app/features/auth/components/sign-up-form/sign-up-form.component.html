@@ -1,0 +1,34 @@
+<div class="w-full">
+  <h2 class="text-3xl text-center font-bold text-main-500 mb-8">Register Now</h2>
+
+  <form [formGroup]="registerForm" (ngSubmit)="signUp()" class="w-full space-y-4">
+    <app-reusable-input [type]="'text'" [id]="'name'" [label]="'Your Name'" formControlName="name"
+      [control]="registerForm.get('name')">
+    </app-reusable-input>
+
+    <app-reusable-input [type]="'email'" [id]="'email'" [label]="'Your Email'" formControlName="email"
+      [control]="registerForm.get('email')">
+    </app-reusable-input>
+
+    <app-reusable-input [type]="'password'" [id]="'password'" [label]="'Your Password'" formControlName="password"
+      [control]="registerForm.get('password')">
+    </app-reusable-input>
+
+    <app-reusable-input [type]="'password'" [id]="'rePassword'" [label]="'Confirm Password'"
+      formControlName="password_confirmation" [control]="registerForm.get('password_confirmation')"
+      [group]="registerForm">
+    </app-reusable-input>
+
+    <button class="btnSend w-full disabled:bg-gray-400 disabled:cursor-not-allowed" [disabled]="registerForm.invalid">
+      Sign Up
+    </button>
+  </form>
+  <div class="flex items-center gap-3 my-6">
+    <div class="flex-1 h-px bg-stone-300"></div>
+    <span class="text-sm text-stone-400">Already have an account?</span> <a routerLink="/SignIn"
+      class="underline text-amber-950 text-sm font-medium ">
+      Sign In
+    </a>
+    <div class="flex-1 h-px bg-stone-300"></div>
+  </div>
+</div>

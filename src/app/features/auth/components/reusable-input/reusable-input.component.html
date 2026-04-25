@@ -1,0 +1,60 @@
+<div class="relative mb-5">
+  <input [type]="type" [id]="id" class="input-form  peer" placeholder=" " [value]="value"
+    (input)="value=$event.target.value;onChange(value)" [disabled]="disabled" (blur)="onTouched()"
+    [class.border-red-500]="(control?.getError('required')
+    ||control?.getError('pattern')
+    ||control?.getError('minlength')||control?.getError('maxlength')
+    ||control?.getError('pattern')||control?.getError('email'))
+    &&control?.touched" />
+  <label [for]="id" class="label-input">{{label}}</label>
+  <button (click)="toggle()" class="absolute top-1/2 end-4 -translate-y-1/2 cursor-pointer" type="button">
+    @if(id=='password'||id=="rePassword"){
+
+    @if (flag) {
+    <i class="fa fa-eye-slash"></i>
+    }
+    @else {
+
+    <i class="fa fa-eye"></i>
+    }
+    }
+  </button>
+
+</div>
+@if(control?.touched&&control?.errors){
+<div class="flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+  role="alert">
+  <svg class="w-4 h-4 me-2 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+    fill="none" viewBox="0 0 24 24">
+    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+      d="M10 11h2v5m-2 0h4m-2.592-8.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+  </svg>
+  <span class="sr-only">Danger</span>
+  <div>
+    <span class="font-medium">Ensure that these requirements are met:</span>
+    <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+      @if (control?.getError('required')) {
+      <li>This field is required.</li>
+      }
+      @if (control?.getError('minlength')) {
+      <li>Minimum length is 3 characters.</li>
+      }
+      @if (control?.getError('maxlength')) {
+      <li> Maximum length is 20 characters.</li>
+      }
+      @if (control?.getError('email')) {
+      <li>Please enter a valid email address.</li>
+      }
+
+      @if(control?.getError('pattern')&&id==='password'){
+      <li>Password must be 8–10 characters long, include at least one uppercase letter,
+        one lowercase letter, one number, and one special character (@, $, !, %, *, ?, &)</li>
+      }
+      @if(group?.errors){
+      <li> Password Confirmation incorrect</li>
+      }
+    </ul>
+  </div>
+</div>
+
+}

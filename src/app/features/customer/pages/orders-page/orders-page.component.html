@@ -1,0 +1,38 @@
+<div class="min-h-screen bg-stone-100 p-8">
+
+  <!-- Header -->
+  <div class="mb-6 flex justify-between items-center">
+    <div>
+      <h1 class="text-2xl font-semibold text-stone-800">My Orders</h1>
+      <p class="text-sm text-stone-400 mt-1">{{ allOrders()?.total }} orders found</p>
+    </div>
+  </div>
+  @if (isLoading()) {
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+    @for (item of [1,2,3,4]; track $index) {
+
+    <app-skeltone-loader></app-skeltone-loader>
+    }
+
+  </div>
+  }
+
+  @else {
+
+  <!-- Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+    @for (order of allOrders()?.data; track order.id) {
+    <app-order-card [order]="order"></app-order-card>
+    } @empty {
+    <div class="col-span-3 text-center py-20 text-stone-400">
+
+      <p class="text-lg font-medium">No orders yet</p>
+      <p class="text-sm mt-1">Your rental orders will appear here</p>
+    </div>
+    }
+  </div>
+  }
+
+
+
+</div>

@@ -1,0 +1,21 @@
+<div class="w-full min-h-screen bg-stone-100 p-6">
+
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-3 mb-6">
+    <button routerLink="/ShowCars"
+      class="flex items-center gap-1.5 bg-white border border-stone-200 text-stone-500 text-sm font-medium px-3.5 py-2 rounded-lg hover:bg-stone-50 transition-colors">
+      ← Back
+    </button>
+    <span class="text-sm text-stone-400">
+      <a routerLink="/ShowCars">Cars</a> / <span class="text-stone-600 font-medium">Details</span>
+    </span>
+  </div>
+
+  <!-- Card -->
+  <div class="flex justify-center ">
+    <div class="w-full">
+      <app-card-car-details [carDetails]=" carDetails()!"></app-card-car-details>
+    </div>
+  </div>
+
+</div>

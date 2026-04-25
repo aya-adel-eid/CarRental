@@ -1,0 +1,14 @@
+@layer components {
+  .input-form {
+    @apply block rounded-t-base px-3 pb-3 pt-6 w-full text-sm text-heading bg-white border-0 border-b-2 border-gray-700 appearance-none focus:outline-none focus:ring-0 focus:border-gray-700;
+  }
+  .label-input {
+    @apply absolute text-sm text-body font-semibold duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-xl peer-focus:text-gray-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto;
+  }
+  .btnSend {
+    @apply bg-amber-400 text-white text-center px-8 py-3 text-2xl font-semibold rounded-3xl cursor-pointer block  hover:bg-amber-300;
+  }
+  .btn {
+    @apply cursor-pointer text-white py-2 rounded-xl font-semibold transition duration-200;
+  }
+}

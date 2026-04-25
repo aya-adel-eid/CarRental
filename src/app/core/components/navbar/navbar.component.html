@@ -1,0 +1,134 @@
+<nav class="bg-white fixed w-full z-20 top-0 start-0 border-b border-stone-200 shadow-sm">
+  <div class="max-w-screen-xl flex items-center justify-between mx-auto px-6 py-3">
+
+    <!-- Logo -->
+    <a routerLink="/ShowCars" class="flex items-center gap-2">
+      <i class="fa-solid fa-car text-amber-800 text-lg"></i>
+      <span class="text-lg font-semibold text-amber-900">Car Rental</span>
+    </a>
+
+    <!-- Nav Links (desktop) -->
+    <ul class="hidden md:flex items-center gap-6">
+      @for (path of navbar; track $index) {
+      <li>
+        <a [routerLink]="path.url" routerLinkActive="text-amber-800 font-semibold"
+          class="text-sm text-stone-500 hover:text-amber-800 transition-colors">
+          {{ path.name }}
+        </a>
+      </li>
+      }
+    </ul>
+
+    <!-- Right side -->
+    <div class="flex items-center gap-2">
+
+      <!-- Language Dropdown -->
+      <div class="relative">
+        <button (click)="isLangOpen.update(v => !v)" type="button"
+          class="flex items-center gap-1.5 text-sm text-stone-600 hover:text-stone-800 border border-stone-200 rounded-lg px-3 py-1.5 hover:bg-stone-50 transition-colors">
+          <svg class="h-4 w-4" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M9.00023 16.5C13.1425 16.5 16.5005 13.1421 16.5005 9C16.5005 4.85786 13.1425 1.5 9.00023 1.5C4.85797 1.5 1.5 4.85786 1.5 9C1.5 13.1421 4.85797 16.5 9.00023 16.5Z"
+              fill="white" />
+            <path d="M8.67548 8.99996H16.5012C16.5012 8.32308 16.4109 7.66735 16.2428 7.04358H8.67548V8.99996Z"
+              fill="#D80027" />
+            <path d="M8.67548 5.08712H15.4004C14.9413 4.338 14.3543 3.67585 13.6699 3.13074H8.67548V5.08712Z"
+              fill="#D80027" />
+            <path
+              d="M9.0005 16.5001C10.7655 16.5001 12.3878 15.89 13.6689 14.8698H4.33209C5.61318 15.89 7.23548 16.5001 9.0005 16.5001Z"
+              fill="#D80027" />
+            <path
+              d="M2.60125 12.9132H15.4C15.7686 12.3118 16.0545 11.6543 16.2425 10.9567H1.75879C1.94679 11.6543 2.23265 12.3118 2.60125 12.9132Z"
+              fill="#D80027" />
+            <path
+              d="M4.97397 2.67114H5.65741L5.0217 3.13297L5.26453 3.88024L4.62884 3.41841L3.99316 3.88024L4.20292 3.23468C3.6432 3.7009 3.15262 4.24713 2.74834 4.85575H2.96732L2.56266 5.14972C2.49962 5.25489 2.43915 5.36173 2.38121 5.47015L2.57444 6.06485L2.21393 5.80293C2.12432 5.99279 2.04235 6.18692 1.96867 6.3851L2.18156 7.04036H2.96732L2.33161 7.50219L2.57444 8.24947L1.93876 7.78764L1.55798 8.0643C1.51986 8.37066 1.5 8.6827 1.5 8.99941H8.99964C8.99964 4.85763 8.99964 4.36934 8.99964 1.5C7.51811 1.5 6.13703 1.92975 4.97397 2.67114Z"
+              fill="#1A47B8" />
+          </svg>
+          <span>EN</span>
+          <svg class="w-3 h-3 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Dropdown -->
+        @if (isLangOpen()) {
+        <div class="absolute right-0 mt-1.5 w-40 bg-white border border-stone-200 rounded-xl shadow-lg z-50">
+          <ul class="p-1.5 text-sm">
+            <li>
+              <a href="#" (click)="isLangOpen.set(false)"
+                class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-stone-50 text-stone-700 transition-colors">
+                <svg class="h-4 w-4" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M9.00023 16.5C13.1425 16.5 16.5005 13.1421 16.5005 9C16.5005 4.85786 13.1425 1.5 9.00023 1.5C4.85797 1.5 1.5 4.85786 1.5 9C1.5 13.1421 4.85797 16.5 9.00023 16.5Z"
+                    fill="white" />
+                  <path d="M8.67548 8.99996H16.5012C16.5012 8.32308 16.4109 7.66735 16.2428 7.04358H8.67548V8.99996Z"
+                    fill="#D80027" />
+                  <path
+                    d="M4.97397 2.67114H5.65741L5.0217 3.13297L5.26453 3.88024L4.62884 3.41841L3.99316 3.88024L4.20292 3.23468C3.6432 3.7009 3.15262 4.24713 2.74834 4.85575H2.96732L2.56266 5.14972C2.49962 5.25489 2.43915 5.36173 2.38121 5.47015L2.57444 6.06485L2.21393 5.80293C2.12432 5.99279 2.04235 6.18692 1.96867 6.3851L2.18156 7.04036H2.96732L2.33161 7.50219L2.57444 8.24947L1.93876 7.78764L1.55798 8.0643C1.51986 8.37066 1.5 8.6827 1.5 8.99941H8.99964C8.99964 4.85763 8.99964 4.36934 8.99964 1.5C7.51811 1.5 6.13703 1.92975 4.97397 2.67114Z"
+                    fill="#1A47B8" />
+                </svg>
+                English (US)
+              </a>
+            </li>
+            <li>
+              <a href="#" (click)="isLangOpen.set(false)"
+                class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-stone-50 text-stone-700 transition-colors">
+                <svg class="h-4 w-4" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M1.96631 11.6087C3.02601 14.4647 5.77508 16.5 8.99981 16.5C12.2245 16.5 14.9736 14.4647 16.0333 11.6087L8.99981 10.9565L1.96631 11.6087Z"
+                    fill="#FFDA44" />
+                  <path
+                    d="M8.99981 1.5C5.77508 1.5 3.02601 3.53531 1.96631 6.39132L8.99981 7.04347L16.0333 6.39129C14.9736 3.53531 12.2245 1.5 8.99981 1.5Z"
+                    fill="black" />
+                  <path
+                    d="M1.96649 6.39136C1.66503 7.20385 1.5 8.08264 1.5 9.00004C1.5 9.91744 1.66503 10.7962 1.96649 11.6087H16.0335C16.335 10.7962 16.5 9.91744 16.5 9.00004C16.5 8.08264 16.335 7.20385 16.0335 6.39136H1.96649Z"
+                    fill="#D80027" />
+                </svg>
+                Deutsch
+              </a>
+            </li>
+          </ul>
+        </div>
+        }
+      </div>
+
+      <!-- User name -->
+      <span class="hidden md:block text-sm font-medium text-stone-700">
+        {{ authServices.currentUser()}}
+      </span>
+
+      <!-- Logout -->
+      <button (click)="authServices.logOut()"
+        class="flex items-center cursor-pointer gap-1.5 text-sm font-medium text-amber-900 border border-amber-200 hover:bg-amber-50 px-3 py-1.5 rounded-lg transition-colors">
+        Logout
+        <i class="fa-solid fa-right-from-bracket text-xs"></i>
+      </button>
+
+      <!-- Mobile menu button -->
+      <button (click)="isMobileOpen.update(v => !v)" type="button"
+        class="md:hidden p-2 rounded-lg text-stone-500 hover:bg-stone-50 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  @if (isMobileOpen()) {
+  <div class="md:hidden border-t border-stone-100 bg-white px-6 py-4">
+    <ul class="flex flex-col gap-3">
+      @for (path of navbar; track $index) {
+      <li>
+        <a [routerLink]="path.url" routerLinkActive="text-amber-800 font-semibold" (click)="isMobileOpen.set(false)"
+          class="block text-sm text-stone-600 hover:text-amber-800 transition-colors">
+          {{ path.name }}
+        </a>
+      </li>
+      }
+    </ul>
+  </div>
+  }
+
+</nav>

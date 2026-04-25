@@ -1,0 +1,46 @@
+<div class="w-full">
+
+  <!-- Welcome Text -->
+  <div class="text-center mb-8">
+    <h2 class="text-3xl font-bold text-main-500 mb-2">Welcome Back </h2>
+    <p class="text-sm text-stone-500 font-semibold">Sign in to your account to continue</p>
+  </div>
+
+  <form [formGroup]="loginForm" (ngSubmit)="signIn()" class="w-full space-y-4">
+
+    <!-- Email -->
+    <app-reusable-input [type]="'email'" [id]="'email'" [label]="'Your Email'" formControlName="email"
+      [control]="loginForm.get('email')">
+    </app-reusable-input>
+
+    <!-- Password -->
+    <app-reusable-input [type]="'password'" [id]="'password'" [label]="'Your Password'" formControlName="password"
+      [control]="loginForm.get('password')">
+    </app-reusable-input>
+
+    <!-- Forgot Password -->
+    <div class="flex justify-end">
+      <a href="#" class="text-xs text-main-500 hover:underline">Forgot password?</a>
+    </div>
+
+    <!-- Submit -->
+    <button class="w-full btnSend disabled:bg-gray-400 disabled:cursor-not-allowed" [disabled]="loginForm.invalid">
+      Sign In
+    </button>
+
+  </form>
+
+  <!-- Divider -->
+  <div class="flex items-center gap-3 my-6">
+    <div class="flex-1 h-px bg-stone-300"></div>
+    <span class="text-sm text-stone-400">Don't have an account?</span> <a routerLink="/SignUp"
+      class="underline text-amber-950 text-sm font-medium ">
+      Create Account
+    </a>
+    <div class="flex-1 h-px bg-stone-300"></div>
+  </div>
+
+
+
+
+</div>

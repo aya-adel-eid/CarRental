@@ -1,0 +1,42 @@
+<div class="bg-white rounded-2xl shadow-md p-5 hover:shadow-2xl hover:-translate-y-1
+            transition duration-300 w-full">
+
+  <!-- Image -->
+  <div class="h-40 w-full rounded-xl overflow-hidden mb-4">
+    <img src="/image/placholder.avif" alt="car image" class="w-full h-full object-cover">
+  </div>
+
+  <h2 class="text-lg font-bold text-gray-800 mb-1 truncate">
+    {{ car()?.name }}
+  </h2>
+
+  <p class="text-gray-500 text-sm flex items-center gap-2 mb-2">
+    <i class="fa-solid fa-car text-amber-700"></i>
+    {{ car()?.brand }} • {{ car()?.model }}
+  </p>
+
+  <div class="flex justify-between items-center text-sm text-gray-500 mb-3">
+    <div class="flex items-center gap-1">
+      <i class="fa-solid fa-gauge text-gray-600"></i>
+      <span>{{ car()?.kilometers }} KM</span>
+    </div>
+    <div class="flex items-center gap-1 font-semibold text-amber-700">
+      <i class="fa-solid fa-dollar-sign"></i>
+      <span>{{ car()?.price_per_day }} / day</span>
+    </div>
+  </div>
+
+  <div class="border-t border-amber-200 my-3"></div>
+
+  <div class="flex gap-2">
+    <button [routerLink]="['/ShowDetailsCar', car()?.id]" class="w-1/2 border border-amber-700 text-amber-700 hover:bg-amber-700
+             hover:text-white py-2 rounded-xl text-sm font-medium transition">
+      Details
+    </button>
+    <button class="w-1/2 bg-amber-700 text-white hover:bg-amber-600
+             py-2 rounded-xl text-sm font-medium transition" (click)="openDialog( )">
+      Rent
+    </button>
+  </div>
+
+</div>
