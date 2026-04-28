@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ReusableInputComponent } from '../reusable-input/reusable-input.component';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
@@ -18,6 +18,7 @@ export class SignInFormComponent {
   private readonly authServices = inject(AuthService);
   private readonly router = inject(Router);
   private readonly toaster = inject(ToastrService);
+  selectedRole = signal<'customer' | 'admin'>('customer');
   loginForm!: FormGroup;
   ngOnInit(): void {
     this.signInForm();
@@ -30,7 +31,7 @@ export class SignInFormComponent {
   }
   signIn() {
     if (this.loginForm.valid) {
-      this.authServices.signIn(this.loginForm.value).subscribe({
+      this.authServices.signIn(this.loginForm.value, this.selectedRole()).subscribe({
         next: (resp) => {
           this.authServices.currentUser.set(resp.user.name);
           console.log(resp);
@@ -41,10 +42,13 @@ export class SignInFormComponent {
             timeOut: 4000,
           });
           localStorage.setItem(STORED_KEYS.role, resp.user.role);
-          localStorage.setItem('name', '555');
+
           this.authServices.decodeToken(resp.token);
           if (resp.user.role === 'customer') {
             this.router.navigateByUrl('/ShowCars');
+          }
+          if (resp.user.role === 'admin') {
+            this.router.navigateByUrl('/admin');
           }
         },
         error: (error: HttpErrorResponse) => {

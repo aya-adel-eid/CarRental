@@ -35,7 +35,7 @@ export class BrowseCarsPageComponent implements OnInit {
       .subscribe(() => this.getAllCars(false, this.filterForm.value));
   }
   getAllCars(isFirstLoad: boolean, obj?: {}) {
-    console.log(obj);
+    console.log(obj, 555);
     this.isLoading.set(true);
     this.customerService.getAllCarsBrowse(obj).subscribe({
       next: (resp) => {

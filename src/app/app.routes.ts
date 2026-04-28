@@ -14,6 +14,7 @@ export const routes: Routes = [
   // customer
   {
     path: '',
+    data: { role: 'customer' },
     canActivate: [authGuardGuard],
     loadComponent: () =>
       import('./core/layout/customer-layout/customer-layout.component').then(
@@ -21,6 +22,17 @@ export const routes: Routes = [
       ),
     loadChildren: () =>
       import('./features/customer/customer.routes').then((c) => c.CUSTOMER_ROUTES),
+  },
+  // admin
+  {
+    path: '',
+    data: { role: 'admin' },
+    canActivate: [authGuardGuard],
+    loadComponent: () =>
+      import('./core/layout/admin-layout/admin-layout.component').then(
+        (c) => c.AdminLayoutComponent,
+      ),
+    loadChildren: () => import('./features/admin/admin.routes').then((c) => c.ADMIN_ROUTES),
   },
   // not found
   {

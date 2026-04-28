@@ -16,8 +16,9 @@ export class AuthService extends BaseHttp {
   signUp(userData: {}) {
     return this.httpClient.post<ILogUp>(`${APIS_KEYS.AUTH.logUp}`, userData);
   }
-  signIn(userData: {}) {
-    return this.httpClient.post<ILogIn>(`${APIS_KEYS.AUTH.logIn}`, userData);
+  signIn(userData: {}, role: 'customer' | 'admin') {
+    const endPoint = role === 'admin' ? '/admin/login' : '/customer/login';
+    return this.httpClient.post<ILogIn>(`${APIS_KEYS.AUTH.logIn}${endPoint}`, userData);
   }
   decodeToken(token: string): void | boolean {
     try {
