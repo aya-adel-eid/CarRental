@@ -4,6 +4,7 @@ import { TableComponent } from '../../component/table/table.component';
 import { MatDialog } from '@angular/material/dialog';
 import { CardUserDetailsComponent } from '../../component/card-user-details/card-user-details.component';
 import { User } from '../../interfaces/IAllUsers';
+import { PeriodicElement } from '../../interfaces/TableData';
 
 @Component({
   selector: 'app-users-page',
@@ -15,7 +16,17 @@ export class UsersPageComponent implements OnInit {
   private readonly adminService = inject(AdminService);
   private readonly matDialog = inject(MatDialog);
   userDetails = signal<User | null>(null);
-  columnsData = ['ID', 'Name', 'Email', 'Phone', 'Country', 'Wallet', 'Created_at', 'Update_at'];
+
+  columns: PeriodicElement[] = [
+    { key: 'id', label: 'ID' },
+    { key: 'name', label: 'Name' },
+    { key: 'country', label: 'Country' },
+    { key: 'phone', label: 'Tel' },
+    { key: 'email', label: 'Email' },
+    { key: 'wallet', label: 'Wallet', type: 'currency' },
+    { key: 'role', label: 'Role', type: 'badge' },
+    { key: 'created_at', label: 'Created', type: 'date' },
+  ];
   actions = [
     {
       name: 'View',

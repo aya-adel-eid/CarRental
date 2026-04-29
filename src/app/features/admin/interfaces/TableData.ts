@@ -1,8 +1,7 @@
 export interface PeriodicElement {
-  name: string;
-  position: number;
-  weight: number;
-  symbol: string;
+  key: string;
+  label: string;
+  type?: string;
 }
 export interface action {
   name: string;

@@ -1,0 +1,45 @@
+<button (click)="toggle()"
+  class="fixed top-2 left-1 z-50 w-9 h-9 flex items-center justify-center bg-white border border-stone-200 rounded-xl shadow-sm hover:bg-stone-50 transition-colors">
+  <svg class="w-4 h-4 text-stone-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+  </svg>
+</button>
+
+<aside
+  class="fixed top-0 left-0 z-40 h-screen w-64 bg-white border-r border-stone-100 flex flex-col transition-transform duration-300 ease-in-out"
+  [class.-translate-x-full]="!isOpen()">
+
+  <!-- Logo -->
+  <div class="flex items-center justify-between px-4 py-4 border-b border-stone-100">
+    <div class="flex items-center gap-2">
+
+    </div>
+    <button (click)="close()"
+      class="w-8 h-8 flex items-center cursor-pointer justify-center rounded-lg text-stone-400 hover:text-stone-600 hover:bg-stone-100 transition-colors">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Nav Items -->
+  <nav class="flex-1 overflow-y-auto px-3 py-4">
+    <ul class="space-y-0.5">
+      @for (item of navItems; track item.label) {
+
+
+      <li>
+        <a [routerLink]="item.route" routerLinkActive="bg-stone-100 text-stone-800   font-semibold"
+          class="flex items-center gap-3 px-2.5 py-2 text-xs font-medium text-stone-500 rounded-xl hover:bg-stone-50 hover:text-stone-800 transition-colors group">
+          <span><i [class]="item.icon"></i></span>
+          <span class="flex-1">{{ item.label }}</span>
+
+
+        </a>
+      </li>
+      }
+
+    </ul>
+  </nav>
+
+</aside>

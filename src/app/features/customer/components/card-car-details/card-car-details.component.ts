@@ -1,6 +1,7 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { IDetailsCar } from '../../interfaces/IDetalsCar';
 import { DatePipe } from '@angular/common';
+import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-card-car-details',
@@ -10,4 +11,12 @@ import { DatePipe } from '@angular/common';
 })
 export class CardCarDetailsComponent {
   carDetails = input<IDetailsCar>();
+  private readonly matDateDialog = inject<IDetailsCar>(MAT_DIALOG_DATA);
+  private readonly matDialog = inject(MatDialog);
+  get car(): IDetailsCar | undefined {
+    return this.carDetails() ?? this.matDateDialog ?? undefined;
+  }
+  close() {
+    this.matDialog.closeAll();
+  }
 }

@@ -1,0 +1,95 @@
+<!-- <app-table [elementData]="carsDate()?.data" [totalItems]="carsDate()?.total" [displayedColumns]="columns"></app-table> -->
+<div class="min-h-screen bg-stone-200 p-10">
+  <!-- Filter Bar -->
+  <form [formGroup]="filterForm">
+    <div class="bg-white border border-stone-200 rounded-2xl p-5 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
+
+        <!-- Search -->
+        <div class="md:col-span-2">
+          <label class="block text-xs text-stone-400 mb-1.5">Search</label>
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+            <input type="text" placeholder="Search cars..." formControlName="search"
+              class="w-full pl-8 pr-3 py-2 text-sm border border-stone-200 rounded-xl bg-stone-50 focus:outline-none focus:border-amber-700" />
+          </div>
+        </div>
+
+        <!-- Brand -->
+        <div>
+          <label class="block text-xs text-stone-400 mb-1.5">Brand</label>
+          <select formControlName="brand"
+            class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl bg-stone-50 focus:outline-none focus:border-amber-700">
+            <option value="">All brands</option>
+            @for (brand of brands(); track brand) {
+            <option [value]="brand">{{ brand }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Min Price -->
+        <div>
+          <label class="block text-xs text-stone-400 mb-1.5">Min price</label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-stone-400">$</span>
+            <input type="number" placeholder="0" formControlName="min_price"
+              class="w-full pl-6 pr-3 py-2 text-sm border border-stone-200 rounded-xl bg-stone-50 focus:outline-none focus:border-amber-700" />
+          </div>
+        </div>
+
+        <!-- Max Price -->
+        <div>
+          <label class="block text-xs text-stone-400 mb-1.5">Max price</label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-stone-400">$</span>
+            <input type="number" placeholder="999" formControlName="max_price"
+              class="w-full pl-6 pr-3 py-2 text-sm border border-stone-200 rounded-xl bg-stone-50 focus:outline-none focus:border-amber-700" />
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom row -->
+      <div class="flex justify-between items-center mt-4 pt-3 border-t border-stone-100">
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-stone-400">Show</span>
+          <select formControlName="per_page" class="px-2 py-1 text-xs border border-stone-200 rounded-lg bg-stone-50">
+            <option [value]="6">6</option>
+            <option [value]="12">12</option>
+            <option [value]="24">24</option>
+          </select>
+          <span class="text-xs text-stone-400">cars per page</span>
+        </div>
+
+        <!-- Active filters badges -->
+        <div class="flex items-center gap-2">
+          @if (filterForm.get('search')?.value) {
+          <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full">
+            "{{ filterForm.get('search')?.value }}"
+            <button (click)="filterForm.patchValue({ search: '' })" class="ml-1">×</button>
+          </span>
+          }
+          @if (filterForm.get('brand')?.value) {
+          <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full">
+            {{ filterForm.get('brand')?.value }}
+            <button (click)="filterForm.patchValue({ brand: '' })" class="ml-1">×</button>
+          </span>
+          }
+          <button (click)="clearFilters()" class="text-xs text-stone-400 underline hover:text-stone-600">
+            Clear all
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+  <div class="py-2 flex justify-end">
+
+    <button (click)="addCar()"
+      class="flex items-center  gap-1.5 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-700 active:scale-95 text-white text-lg font-medium transition-all duration-150 cursor-pointer">
+      <i class="fa-solid fa-plus"></i>
+      Add car
+    </button>
+  </div>
+  <app-table [elementData]="cars()!" [displayedColumns]="columns" [totalItems]="carsDate()?.total"
+    (emitPageNumber)="getAllCars(10,$event)" [actions]="actions" (actionTriggered)="handlerActions($event)"></app-table>
+</div>

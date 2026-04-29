@@ -12,7 +12,7 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { action, PeriodicElement } from '../../interfaces/TableData';
 import { User } from '../../interfaces/IAllUsers';
-import { DatePipe, UpperCasePipe, ViewportScroller } from '@angular/common';
+import { CurrencyPipe, DatePipe, UpperCasePipe, ViewportScroller } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NgxPaginationModule } from 'ngx-pagination';
 @Component({
@@ -24,6 +24,7 @@ import { NgxPaginationModule } from 'ngx-pagination';
     RouterLink,
     UpperCasePipe,
     NgxPaginationModule,
+    CurrencyPipe,
   ],
   templateUrl: './table.component.html',
   styleUrl: './table.component.css',
@@ -33,8 +34,8 @@ export class TableComponent {
   private readonly router = inject(Router);
   private readonly viewScroller = inject(ViewportScroller);
   private readonly activatedRoute = inject(ActivatedRoute);
-  displayedColumns = input<string[]>();
-  elementData = input<User[]>();
+  displayedColumns = input<PeriodicElement[]>();
+  elementData = input<any[]>();
   actions = input<action[]>();
   totalItems = input<number>();
   emitPageNumber = output<number>();

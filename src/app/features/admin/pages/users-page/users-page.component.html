@@ -1,6 +1,6 @@
-<div class="min-h-screen bg-stone-200 p-8">
+<div class="min-h-screen bg-stone-200 p-10">
 
-  <app-table [elementData]="usersData()?.data" [displayedColumns]="columnsData" [totalItems]="usersData()?.total"
+  <app-table [elementData]="usersData()?.data" [displayedColumns]="columns" [totalItems]="usersData()?.total"
     (emitPageNumber)="getAllUsers(10,$event)" [actions]="actions"
     (actionTriggered)="handlerActions($event)"></app-table>
 </div>

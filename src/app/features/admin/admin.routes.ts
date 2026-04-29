@@ -11,4 +11,11 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () =>
       import('./pages/users-page/users-page.component').then((c) => c.UsersPageComponent),
   },
+  {
+    path: 'manageCars',
+    loadComponent: () =>
+      import('./pages/manage-cars-page/manage-cars-page.component').then(
+        (c) => c.ManageCarsPageComponent,
+      ),
+  },
 ];
