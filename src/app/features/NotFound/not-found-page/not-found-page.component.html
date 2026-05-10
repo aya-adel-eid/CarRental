@@ -1,43 +1,39 @@
-<div class="min-h-screen bg-stone-100 flex flex-col items-center justify-center p-8 text-center">
-
+<div class="min-h-screen bg-bg-main flex flex-col items-center justify-center p-8 text-center">
 
   <div class="relative mb-8 animate-bounce">
-    <div class="w-24 h-10 bg-[#6B4423] rounded-t-xl rounded-b-md relative mx-auto">
-      <div class="absolute -top-5 left-4 w-16 h-6 bg-[#5A3519] rounded-t-lg"></div>
-      <div class="absolute -top-4 left-5 w-5 h-4 bg-[#D4A574] rounded-tl-md opacity-60"></div>
-      <div class="absolute -top-4 left-12 w-5 h-4 bg-[#D4A574] rounded-tr-md opacity-60"></div>
-      <div class="absolute right-0 top-2.5 w-2 h-1.5 bg-yellow-200 rounded-sm -mr-1"></div>
-      <div class="absolute left-0 top-2.5 w-2 h-1.5 bg-red-400 rounded-sm -ml-1"></div>
+    <div class="w-24 h-10 bg-main-600 rounded-t-xl rounded-b-md relative mx-auto">
+      <div class="absolute -top-5 left-4 w-16 h-6 bg-main-400 rounded-t-lg"></div>
+      <div class="absolute -top-4 left-5 w-5 h-4 bg-main-200 rounded-tl-md opacity-70"></div>
+      <div class="absolute -top-4 left-12 w-5 h-4 bg-main-200 rounded-tr-md opacity-70"></div>
+      <div class="absolute right-0 top-2.5 w-2 h-1.5 bg-main-100 rounded-sm -mr-1"></div>
+      <div class="absolute left-0 top-2.5 w-2 h-1.5 bg-main-300 rounded-sm -ml-1"></div>
     </div>
     <div class="flex justify-between px-3 -mt-1">
-      <div class="w-5 h-5 bg-stone-900 rounded-full border-2 border-stone-500 flex items-center justify-center">
-        <div class="w-1.5 h-1.5 bg-[#D4A574] rounded-full"></div>
+      <div class="w-5 h-5 bg-main-900 rounded-full border-2 border-main-600 flex items-center justify-center">
+        <div class="w-1.5 h-1.5 bg-main-300 rounded-full"></div>
       </div>
-      <div class="w-5 h-5 bg-stone-900 rounded-full border-2 border-stone-500 flex items-center justify-center">
-        <div class="w-1.5 h-1.5 bg-[#D4A574] rounded-full"></div>
+      <div class="w-5 h-5 bg-main-900 rounded-full border-2 border-main-600 flex items-center justify-center">
+        <div class="w-1.5 h-1.5 bg-main-300 rounded-full"></div>
       </div>
     </div>
-    <!-- Badge -->
     <div
-      class="absolute -top-2 -right-4 bg-[#6B4423] text-[#FFF8F2] text-[10px] font-bold w-10 h-10 rounded-full flex items-center justify-center border-2 border-[#D4A574]">
+      class="absolute -top-2 -right-4 bg-main-400 text-white text-[10px] font-bold w-10 h-10 rounded-full flex items-center justify-center border-2 border-main-300">
       404
     </div>
   </div>
 
-  <!-- Text -->
-  <h1 class="text-7xl font-bold text-[#6B4423] tracking-tight mb-2">404</h1>
-  <h2 class="text-2xl font-semibold text-stone-800 mb-3">Oops! Wrong road.</h2>
-  <p class="text-stone-400 text-base max-w-sm leading-relaxed mb-8">
+  <h1 class="text-7xl font-bold text-main-600 tracking-tight mb-2">404</h1>
+  <h2 class="text-2xl font-semibold text-text-primary mb-3">Oops! Wrong road.</h2>
+  <p class="text-text-secondary text-base max-w-sm leading-relaxed mb-8">
     Looks like you've taken a wrong turn. The page you're looking for doesn't exist or has been moved.
   </p>
 
-  <!-- Actions -->
   <div class="flex gap-3 flex-wrap justify-center">
     <a routerLink="/ShowCars"
-      class="flex items-center gap-2 bg-[#6B4423] hover:bg-[#5A3519] text-white px-6 py-3 rounded-xl text-sm font-medium transition-colors">
+      class="flex items-center gap-2 bg-main-500 hover:bg-main-600 text-white px-6 py-3 rounded-xl text-sm font-medium transition-colors">
+      <i class="fa-solid fa-arrow-left"></i>
       Back to Explore
     </a>
-
   </div>
 
 </div>

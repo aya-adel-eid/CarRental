@@ -1,6 +1,6 @@
 import { CanActivateFn, Router } from '@angular/router';
 import { STORED_KEYS } from '../../constants/Stored_Keys';
-import { AuthService } from '../../../features/auth/services/auth.service';
+
 import { inject } from '@angular/core';
 
 export const logGuard: CanActivateFn = (route, state) => {
@@ -14,7 +14,7 @@ export const logGuard: CanActivateFn = (route, state) => {
       console.log(role);
     } else if (role === 'admin') {
       console.log(role);
-      router.navigateByUrl('/admin');
+      router.navigateByUrl('/userPage');
     }
   }
   return true;
