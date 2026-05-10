@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
   providedIn: 'root',
 })
 export class AuthService extends BaseHttp {
-  currentUser = signal<string>('');
+  // currentUser = signal<string>('');
   router = inject(Router);
   signUp(userData: {}) {
     return this.httpClient.post<ILogUp>(`${APIS_KEYS.AUTH.logUp}`, userData);
@@ -33,6 +33,7 @@ export class AuthService extends BaseHttp {
     }
   }
   logOut() {
+    // this.currentUser.set('')
     this.router.navigateByUrl('/SignIn');
     localStorage.removeItem(STORED_KEYS.token);
   }

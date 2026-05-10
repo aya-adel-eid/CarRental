@@ -1,0 +1,171 @@
+<div class="min-h-screen bg-bg-main p-6 md:p-10">
+
+  <div class="max-w-3xl mx-auto space-y-3">
+
+    <!-- Back -->
+    <button onclick="history.back()"
+      class="flex items-center gap-1.5 text-xs text-stone-400 hover:text-stone-700 transition-colors mb-2 group cursor-pointer">
+      <svg class="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor"
+        viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+      Back to orders
+    </button>
+
+    <!-- Header card -->
+    <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+
+      <div class="px-6 py-4 flex items-center justify-between gap-4 border-b border-stone-100 bg-stone-50">
+        <div>
+          <p class="text-[10px] uppercase tracking-widest text-stone-400 mb-0.5">Order</p>
+          <p class="text-base font-medium text-stone-800 font-mono">#{{ order()?.id }}</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-full" [class]="{
+              'bg-emerald-50 text-emerald-700': order()?.payment_status === 'success',
+              'bg-amber-50  text-amber-700':    order()?.payment_status === 'pending',
+              'bg-red-50    text-red-600':      order()?.payment_status === 'failed'
+            }">
+            {{ order()?.payment_status }}
+          </span>
+          <span
+            class="text-[10px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-full bg-stone-100 text-stone-600 capitalize">
+            {{ order()?.payment_type }}
+          </span>
+          <span
+            class="text-[10px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-full bg-stone-100 text-stone-600 capitalize">
+            {{ order()?.order_type }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-3 divide-x divide-stone-100 border-b border-stone-100">
+        <div class="px-6 py-4">
+          <p class="text-[10px] uppercase tracking-widest text-stone-400 mb-1">Total price</p>
+          <p class="text-xl font-medium text-amber-700 font-mono">{{ order()?.total_price | currency }}</p>
+        </div>
+        <div class="px-6 py-4">
+          <p class="text-[10px] uppercase tracking-widest text-stone-400 mb-1">Days</p>
+          <p class="text-xl font-medium text-stone-800">{{ order()?.days }} <span
+              class="text-sm text-stone-400">days</span></p>
+        </div>
+        <div class="px-6 py-4">
+          <p class="text-[10px] uppercase tracking-widest text-stone-400 mb-1">Points earned</p>
+          <p class="text-xl font-medium text-stone-800">{{ order()?.points }} <span
+              class="text-sm text-stone-400">pts</span></p>
+        </div>
+      </div>
+
+      <!-- Dates -->
+      <div class="divide-y divide-stone-100 px-6">
+        <div class="flex items-center justify-between py-3.5">
+          <div class="flex items-center gap-2 text-xs text-stone-400">
+            <i class="fa-regular fa-calendar-days"></i>
+            Delivery date
+          </div>
+          <span class="text-xs font-medium text-stone-700 font-mono">{{ order()?.delivery_date | date:'dd MMM yyyy'
+            }}</span>
+        </div>
+        <div class="flex items-center justify-between py-3.5">
+          <div class="flex items-center gap-2 text-xs text-stone-400">
+            <i class="fa-regular fa-calendar-days"></i>
+            Receiving date
+          </div>
+          <span class="text-xs font-medium text-stone-700 font-mono">{{ order()?.receiving_date | date:'dd MMM yyyy'
+            }}</span>
+        </div>
+        <div class="flex items-center justify-between py-3.5">
+          <div class="flex items-center gap-2 text-xs text-stone-400">
+            <i class="fa-solid fa-clock"></i>
+            Created at
+          </div>
+          <span class="text-xs font-medium text-stone-700 font-mono">{{ order()?.created_at | date:'dd MMM yyyy'
+            }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customer & Car -->
+    <div class="grid grid-cols-2 gap-3">
+
+      <!-- Customer -->
+      <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+        <div class="px-4 py-3 border-b border-stone-100 bg-stone-50 flex items-center gap-2">
+          <div class="w-1 h-3.5 rounded-full bg-amber-600"></div>
+          <p class="text-[10px] uppercase tracking-widest text-stone-400">Customer</p>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center gap-3 mb-4">
+            <div
+              class="w-9 h-9 rounded-full bg-amber-100 text-amber-800 text-xs font-medium flex items-center justify-center flex-shrink-0">
+              {{ order()?.user?.name | slice:0:2 | uppercase }}
+            </div>
+            <div>
+              <p class="text-xs font-medium text-stone-800">{{ order()?.user?.name }}</p>
+              <span
+                class="text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
+                {{ order()?.user?.role }}
+              </span>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] text-stone-400">Email</span>
+              <span class="text-[11px] font-medium text-amber-700">{{ order()?.user?.email }}</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] text-stone-400">Phone</span>
+              <span class="text-[11px] font-medium text-stone-700 font-mono">{{ order()?.user?.phone }}</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] text-stone-400">Country</span>
+              <span class="text-[11px] font-medium text-stone-700">{{ order()?.user?.country }}</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] text-stone-400">Wallet</span>
+              <span class="text-[11px] font-medium text-amber-700 font-mono">{{ order()?.user?.wallet | currency
+                }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Car -->
+      <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+        <div class="px-4 py-3 border-b border-stone-100 bg-stone-50 flex items-center gap-2">
+          <div class="w-1 h-3.5 rounded-full bg-stone-600"></div>
+          <p class="text-[10px] uppercase tracking-widest text-stone-400">Car</p>
+        </div>
+        <div class="p-4">
+          <div class="mb-4">
+            <p class="text-xs font-medium text-stone-800 mb-1.5">{{ order()?.car?.brand }} {{ order()?.car?.name }}</p>
+            <span
+              class="text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">
+              {{ order()?.car?.model }}
+            </span>
+          </div>
+          <div class="space-y-2.5">
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] text-stone-400">Price / day</span>
+              <span class="text-[11px] font-medium text-amber-700 font-mono">{{ order()?.car?.price_per_day | currency
+                }}</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] text-stone-400">Kilometers</span>
+              <span class="text-[11px] font-medium text-stone-700 font-mono">{{ order()?.car?.kilometers }} km</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-[11px] text-stone-400">Car ID</span>
+              <span
+                class="text-[11px] font-mono bg-stone-100 text-stone-600 px-2 py-0.5 rounded-full border border-stone-200">
+                #{{ order()?.car?.id }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

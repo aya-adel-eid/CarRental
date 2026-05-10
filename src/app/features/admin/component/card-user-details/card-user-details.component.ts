@@ -5,7 +5,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
 import { DatePipe, SlicePipe, UpperCasePipe } from '@angular/common';
-import { User } from '../../interfaces/IAllUsers';
+import { User } from '../interfaces/IAllUsers';
 
 @Component({
   selector: 'app-card-user-details',

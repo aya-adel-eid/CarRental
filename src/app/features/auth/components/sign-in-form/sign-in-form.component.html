@@ -18,6 +18,7 @@
       [control]="loginForm.get('password')">
     </app-reusable-input>
 
+
     <!-- Forgot Password -->
     <div class="flex justify-end">
       <a href="#" class="text-xs text-main-500 hover:underline">Forgot password?</a>
@@ -26,11 +27,11 @@
     <!-- Submit -->
     <div class="flex gap-2 mb-6 bg-stone-100 p-1 rounded-xl">
       <button (click)="selectedRole.set('customer')"
-        class="w-full btnSend disabled:bg-gray-400 disabled:cursor-not-allowed" [disabled]="loginForm.invalid">
+        class="w-full btnSendd disabled:bg-gray-400 disabled:cursor-not-allowed" [disabled]="loginForm.invalid">
         Customer
       </button>
       <button (click)="selectedRole.set('admin')"
-        class="w-full btnSend disabled:bg-gray-400 disabled:cursor-not-allowed" [disabled]="loginForm.invalid">
+        class="w-full btnSendd disabled:bg-gray-400 disabled:cursor-not-allowed" [disabled]="loginForm.invalid">
         Admin
       </button>
     </div>

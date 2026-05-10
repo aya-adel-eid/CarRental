@@ -10,8 +10,8 @@ import {
 } from '@angular/core';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { action, PeriodicElement } from '../../interfaces/TableData';
-import { User } from '../../interfaces/IAllUsers';
+import { action, PeriodicElement } from '../interfaces/TableData';
+import { User } from '../interfaces/IAllUsers';
 import { CurrencyPipe, DatePipe, UpperCasePipe, ViewportScroller } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NgxPaginationModule } from 'ngx-pagination';

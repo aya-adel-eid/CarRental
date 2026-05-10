@@ -2,9 +2,9 @@ import { Routes } from '@angular/router';
 
 export const ADMIN_ROUTES: Routes = [
   {
-    path: 'admin',
+    path: '',
     loadComponent: () =>
-      import('./pages/admin-page/admin-page.component').then((c) => c.AdminPageComponent),
+      import('./pages/users-page/users-page.component').then((c) => c.UsersPageComponent),
   },
   {
     path: 'userPage',
@@ -16,6 +16,18 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () =>
       import('./pages/manage-cars-page/manage-cars-page.component').then(
         (c) => c.ManageCarsPageComponent,
+      ),
+  },
+  {
+    path: 'Orders',
+    loadComponent: () =>
+      import('./pages/orders-page/orders-page.component').then((c) => c.OrdersPageComponent),
+  },
+  {
+    path: 'Order/:id',
+    loadComponent: () =>
+      import('./pages/order-details-page/order-details-page.component').then(
+        (c) => c.OrderDetailsPageComponent,
       ),
   },
 ];

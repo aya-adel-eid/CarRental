@@ -1,9 +1,10 @@
 <div class="flex justify-center items-center h-screen py-4 px-2">
-  <div class=" bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm"
+  <div
+    class="bg-white dark:bg-slate-800 rounded-2xl border border-stone-200 dark:border-slate-700 overflow-hidden shadow-sm"
     [class]="carDetails()?'w-[85%]':'w-full'">
 
     <!-- ── Hero Header ── -->
-    <div class="bg-[#6B4423] px-8 pt-8 pb-9 relative">
+    <div class="bg-main-500 dark:bg-indigo-700 px-8 pt-8 pb-9 relative">
 
       <!-- ID Badge -->
       <span class="absolute top-5 right-5 bg-white/15 text-[#FFF8F2] text-sm font-mono px-3 py-1.5 rounded-full">
@@ -11,7 +12,7 @@
       </span>
 
       <!-- Brand -->
-      <p class="text-xs font-semibold tracking-[0.12em] text-[#D4A574] uppercase mb-2">
+      <p class="text-xs font-semibold tracking-[0.12em] text-gray-200 uppercase mb-2">
         {{ carDetails()?.brand }}
       </p>
 
@@ -25,69 +26,69 @@
         <span class="text-5xl font-semibold text-white tracking-tight">
           ${{ car?.price_per_day }}
         </span>
-        <span class="text-base text-[#D4A574]">/ day</span>
+        <span class="text-base text-gray-200">/ day</span>
       </div>
     </div>
 
     <!-- ── Stats Grid ── -->
-    <div class="grid grid-cols-2 gap-3 p-5 border-b border-stone-100">
+    <div class="grid grid-cols-2 gap-3 p-5 border-b border-stone-100 dark:border-slate-700">
 
-      <div class="bg-stone-50 rounded-xl px-5 py-4">
-        <p class="text-xs text-stone-400 uppercase tracking-wide mb-1.5">Name</p>
-        <p class="text-base font-medium text-stone-800 truncate">{{ car?.name }}</p>
+      <div class="bg-stone-50 dark:bg-slate-700 rounded-xl px-5 py-4">
+        <p class="text-xs text-text-secondary dark:text-slate-400 uppercase tracking-wide mb-1.5">Name</p>
+        <p class="text-base font-medium text-stone-800 dark:text-slate-100 truncate">{{ car?.name }}</p>
       </div>
 
-      <div class="bg-stone-50 rounded-xl px-5 py-4">
-        <p class="text-xs text-stone-400 uppercase tracking-wide mb-1.5">Brand</p>
-        <p class="text-base font-medium text-stone-800 truncate">{{ car?.brand }}</p>
+      <div class="bg-stone-50 dark:bg-slate-700 rounded-xl px-5 py-4">
+        <p class="text-xs text-text-secondary dark:text-slate-400 uppercase tracking-wide mb-1.5">Brand</p>
+        <p class="text-base font-medium text-stone-800 dark:text-slate-100 truncate">{{ car?.brand }}</p>
       </div>
 
-      <div class="bg-stone-50 rounded-xl px-5 py-4">
-        <p class="text-xs text-stone-400 uppercase tracking-wide mb-1.5">Model</p>
-        <p class="text-base font-medium text-stone-800 truncate">{{ car?.model }}</p>
+      <div class="bg-stone-50 dark:bg-slate-700 rounded-xl px-5 py-4">
+        <p class="text-xs text-text-secondary dark:text-slate-400 uppercase tracking-wide mb-1.5">Model</p>
+        <p class="text-base font-medium text-stone-800 dark:text-slate-100 truncate">{{ car?.model }}</p>
       </div>
 
-      <div class="bg-stone-50 rounded-xl px-5 py-4">
-        <p class="text-xs text-stone-400 uppercase tracking-wide mb-1.5">Kilometers</p>
-        <p class="text-base font-medium text-stone-800">{{ car?.kilometers }} km</p>
+      <div class="bg-stone-50 dark:bg-slate-700 rounded-xl px-5 py-4">
+        <p class="text-xs text-text-secondary dark:text-slate-400 uppercase tracking-wide mb-1.5">Kilometers</p>
+        <p class="text-base font-medium text-stone-800 dark:text-slate-100">{{ car?.kilometers }} km</p>
       </div>
 
     </div>
 
     <!-- ── Meta Table ── -->
-    <div class="px-5 py-3 border-b border-stone-100">
+    <div class="px-5 py-3 border-b border-main-100 dark:border-slate-700">
 
-      <div class="flex justify-between items-center py-3.5 border-b border-stone-100">
-        <span class="text-sm text-stone-400">Price_per_day</span>
-        <span class="text-sm font-mono font-medium text-stone-700">${{ car?.price_per_day }}</span>
+      <div class="flex justify-between items-center py-3.5 border-b border-stone-100 dark:border-slate-700">
+        <span class="text-sm text-text-secondary dark:text-slate-400">Price per day</span>
+        <span class="text-sm font-mono font-medium text-stone-700 dark:text-slate-200">${{ car?.price_per_day }}</span>
       </div>
 
-      <div class="flex justify-between items-center py-3.5 border-b border-stone-100">
-        <span class="text-sm text-stone-400">Created at</span>
-        <span class="text-sm font-mono font-medium text-stone-700">{{ car?.created_at |date:'dd MMM yyyy' }}</span>
+      <div class="flex justify-between items-center py-3.5 border-b border-stone-100 dark:border-slate-700">
+        <span class="text-sm text-text-secondary dark:text-slate-400">Created at</span>
+        <span class="text-sm font-mono font-medium text-stone-700 dark:text-slate-200">{{ car?.created_at | date:'dd MMM
+          yyyy' }}</span>
       </div>
 
       <div class="flex justify-between items-center py-3.5">
-        <span class="text-sm text-stone-400">Updated at</span>
-        <span class="text-sm font-mono font-medium text-stone-700">{{ car?.updated_at | date:'dd MMM yyyy' }}</span>
+        <span class="text-sm text-text-secondary dark:text-slate-400">Updated at</span>
+        <span class="text-sm font-mono font-medium text-stone-700 dark:text-slate-200">{{ car?.updated_at | date:'dd MMM
+          yyyy' }}</span>
       </div>
 
     </div>
 
     <!-- ── Actions ── -->
     @if (carDetails()) {
-
     <div class="p-5">
-      <button
-        class="w-full bg-[#6B4423] hover:bg-[#5A3519] text-white text-base font-medium py-3.5 rounded-xl transition-colors">
+      <button class="w-full btnSendd">
         Book Now
       </button>
     </div>
-    }
-    @else{
+    } @else {
     <div class="p-5">
-      <button (click)="close()"
-        class="w-full cursor-pointer bg-[#6B4423] hover:bg-[#5A3519] text-white text-base font-medium py-3.5 rounded-xl transition-colors">
+      <button (click)="close()" class="w-full bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600
+               text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600
+               py-3 rounded-xl text-sm font-medium transition-colors">
         Cancel
       </button>
     </div>

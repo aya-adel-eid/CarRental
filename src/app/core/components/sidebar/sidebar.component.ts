@@ -1,5 +1,6 @@
-import { Component, output, signal } from '@angular/core';
+import { Component, inject, output, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../../features/auth/services/auth.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -9,7 +10,13 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class SidebarComponent {
   isOpenChange = output<boolean>();
+  public readonly authService = inject(AuthService);
   navItems: any[] = [
+    {
+      label: 'Users',
+      route: '/userPage',
+      icon: 'fa-solid fa-users-gear',
+    },
     {
       label: 'Cars',
       route: '/manageCars',
@@ -17,13 +24,8 @@ export class SidebarComponent {
     },
     {
       label: 'Orders',
-      route: '/orders',
+      route: '/Orders',
       icon: 'fa-solid fa-border-all',
-    },
-    {
-      label: 'Users',
-      route: '/userPage',
-      icon: 'fa-solid fa-users-gear',
     },
   ];
   isOpen = signal(false);

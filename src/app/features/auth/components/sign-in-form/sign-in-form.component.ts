@@ -33,7 +33,7 @@ export class SignInFormComponent {
     if (this.loginForm.valid) {
       this.authServices.signIn(this.loginForm.value, this.selectedRole()).subscribe({
         next: (resp) => {
-          this.authServices.currentUser.set(resp.user.name);
+          // this.authServices.currentUser.set(resp.user.name);
           console.log(resp);
           localStorage.setItem(STORED_KEYS.token, resp.token);
           console.log(resp.token);
@@ -48,7 +48,7 @@ export class SignInFormComponent {
             this.router.navigateByUrl('/ShowCars');
           }
           if (resp.user.role === 'admin') {
-            this.router.navigateByUrl('/admin');
+            this.router.navigateByUrl('/userPage');
           }
         },
         error: (error: HttpErrorResponse) => {

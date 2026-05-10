@@ -13,5 +13,6 @@ export const APIS_KEYS = {
   ADMIN: {
     allUsers: `${environment.baseUrl}/admin/users`,
     allCars: `${environment.baseUrl}/admin/cars`,
+    allOrders: `${environment.baseUrl}/admin/orders`,
   },
 };

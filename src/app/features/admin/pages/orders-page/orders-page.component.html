@@ -1,0 +1,72 @@
+<div class="min-h-screen bg-bg-main p-10">
+  <form [formGroup]="filtersForm">
+    <div class="bg-white border border-stone-200 rounded-2xl p-5 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
+
+        <!-- Search -->
+        <div class="md:col-span-2">
+          <label class="block text-xs text-stone-400 mb-1.5">Search</label>
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+            <input type="text" placeholder="Search orders..." formControlName="search"
+              class="w-full pl-8 pr-3 py-2 text-sm border border-stone-200 rounded-xl bg-stone-50 focus:outline-none focus:border-amber-700" />
+          </div>
+        </div>
+
+        <!-- Payment Type -->
+        <div>
+          <label class="block text-xs text-stone-400 mb-1.5">Payment type</label>
+          <select formControlName="payment_type"
+            class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl bg-stone-50 focus:outline-none focus:border-amber-700">
+            <option value="">All types</option>
+            <option value="cash">Cash</option>
+            <option value="wallet">Wallet</option>
+          </select>
+        </div>
+
+        <!-- Payment Status -->
+        <div>
+          <label class="block text-xs text-stone-400 mb-1.5">Status</label>
+          <select formControlName="payment_status"
+            class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl bg-stone-50 focus:outline-none focus:border-amber-700">
+            <option value="">All statuses</option>
+            <option value="success">Success</option>
+            <option value="pending">Pending</option>
+            <option value="failed">Failed</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-stone-400 mb-1.5">User ID</label>
+          <input type="number" placeholder="e.g. 44" formControlName="user_id"
+            class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl bg-stone-50 focus:outline-none focus:border-amber-700" />
+        </div>
+        <!-- Car ID -->
+        <div>
+          <label class="block text-xs text-stone-400 mb-1.5">Car ID</label>
+          <input type="number" placeholder="e.g. 2" formControlName="car_id"
+            class="w-full px-3 py-2 text-sm border border-stone-200 rounded-xl bg-stone-50 focus:outline-none focus:border-amber-700" />
+        </div>
+
+      </div>
+
+      <!-- Bottom row -->
+      <div class="flex justify-between items-center mt-4 pt-3 border-t border-stone-100">
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-stone-400">Show</span>
+          <select formControlName="per_page" class="px-2 py-1 text-xs border border-stone-200 rounded-lg bg-stone-50">
+            <option [value]="6">6</option>
+            <option [value]="12">12</option>
+            <option [value]="24">24</option>
+          </select>
+          <span class="text-xs text-stone-400">orders per page</span>
+        </div>
+
+
+      </div>
+
+    </div>
+  </form>
+  <app-table [displayedColumns]="columns" [elementData]="allOrders()!" [totalItems]="orders()?.total"
+    (actionTriggered)="handlerActions($event)" (emitPageNumber)="getAllOrders(10,$event)"
+    [actions]="actions"></app-table>
+</div>

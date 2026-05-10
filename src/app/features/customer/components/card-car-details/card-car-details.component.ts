@@ -11,7 +11,7 @@ import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
 })
 export class CardCarDetailsComponent {
   carDetails = input<IDetailsCar>();
-  private readonly matDateDialog = inject<IDetailsCar>(MAT_DIALOG_DATA);
+  private readonly matDateDialog = inject<IDetailsCar>(MAT_DIALOG_DATA, { optional: true });
   private readonly matDialog = inject(MatDialog);
   get car(): IDetailsCar | undefined {
     return this.carDetails() ?? this.matDateDialog ?? undefined;

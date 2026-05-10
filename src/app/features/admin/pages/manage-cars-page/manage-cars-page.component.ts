@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { TableComponent } from '../../component/table/table.component';
 import { AdminService } from '../../services/admin.service';
-import { action, PeriodicElement } from '../../interfaces/TableData';
+import { action, PeriodicElement } from '../../component/interfaces/TableData';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
@@ -123,7 +123,7 @@ export class ManageCarsPageComponent implements OnInit {
       brand: '',
       min_price: null,
       max_price: null,
-      per_page: 5,
+      per_page: 10,
     });
   }
   addCar() {

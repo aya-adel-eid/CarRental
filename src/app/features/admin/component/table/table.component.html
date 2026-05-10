@@ -1,101 +1,88 @@
-<div class="relative overflow-x-auto bg-white shadow-sm rounded-xl border border-gray-200">
-  <table class="w-full text-sm text-left">
+<div class="relative bg-white shadow-sm rounded-xl border border-gray-300 w-full overflow-hidden">
 
-    <thead class="text-xs text-gray-500 bg-amber-50 border-b border-amber-200">
-      <!-- header -->
-      <tr>
+  <!-- Scroll wrapper -->
+  <div class="overflow-x-auto scrollbar-thin scrollbar-thumb-main-300 scrollbar-track-gray-100">
 
+    <table class="w-full text-sm text-left">
 
-        @for (col of displayedColumns(); track $index) {
-        <th class="px-6 py-3 font-medium text-amber-800 uppercase tracking-wide text-center">
-          {{ col.label| uppercase }}
-        </th>
+      <thead class="text-xs text-gray-600 bg-main-100/50 border-b border-gray-300">
+        <tr>
+          @for (col of displayedColumns(); track $index) {
+          <th class="px-6 py-3 font-medium uppercase tracking-wide text-center whitespace-nowrap">
+            {{ col.label | uppercase }}
+          </th>
+          }
+          @if (actions()) {
+          <th class="px-6 py-3 font-medium text-gray-600 uppercase tracking-wide text-center whitespace-nowrap">
+            Actions
+          </th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (row of elementData()! | paginate: { itemsPerPage: per_page, currentPage: page, totalItems: totalItems() };
+        track row.id) {
+        <tr class="bg-white border-b border-gray-100 hover:bg-main-100/70 transition-colors">
+
+          @for (col of displayedColumns()!; track col.key) {
+          @switch (col.type) {
+
+          @case ('date') {
+          <td class="px-6 py-4 text-gray-500 whitespace-nowrap text-center">
+            {{ row[col.key] ? (row[col.key] | date:"dd MMM yyyy") : '----' }}
+          </td>
+          }
+
+          @case ('currency') {
+          <td class="px-6 py-4 text-teal-700 whitespace-nowrap text-center">
+            {{ row[col.key] ? (row[col.key] | currency) : '----' }}
+          </td>
+          }
+
+          @case ('badge') {
+          <td class="px-6 py-4 whitespace-nowrap text-center">
+            <span class="px-2 py-1 rounded text-xs"
+              [class]="row[col.key] === 'admin' ? 'bg-blue-50 text-blue-700' : 'bg-amber-50 text-amber-700'">
+              {{ row[col.key] || '----' }}
+            </span>
+          </td>
+          }
+
+          @default {
+          <td class="px-6 py-4 whitespace-nowrap text-center">
+            {{ col.transform ? col.transform(row) : row[col.key] || '---' }}
+          </td>
+          }
+
+          }
+          }
+
+          @if (actions()) {
+          <td class="px-6 py-4">
+            <div class="flex items-center justify-center gap-3">
+              @for (action of actions(); track $index) {
+              <button
+                class="text-red-400 hover:text-red-600 font-medium text-xs hover:underline cursor-pointer whitespace-nowrap"
+                (click)="checkAction(action.name, row)">
+                <i [class]="action.icon"></i>
+                {{ action?.name }}
+              </button>
+              }
+            </div>
+          </td>
+          }
+
+        </tr>
         }
+      </tbody>
 
-        <!-- actions header -->
-        @if (actions()) {
-
-        <th class="px-6 py-3 font-medium text-amber-800 uppercase tracking-wide text-center">Actions</th>
-        }
-      </tr>
-    </thead>
-
-    <tbody>
-      @for (user of elementData()! | paginate: { itemsPerPage:per_page,currentPage:page, totalItems:totalItems() };
-      track user.id)
-      {
-      <tr class="bg-white border-b border-gray-100 hover:bg-amber-50 transition-colors">
-        @for(col of displayedColumns()!;track col.key ){
-        @switch (col.type) {
-
-        @case ('date') {
-        <td class="px-6 py-4 text-gray-500 whitespace-nowrap text-center">
-          {{ user[col.key] ? (user[col.key] | date:"dd MMM yyyy") : '----' }}
-        </td>
-        }
-
-        @case ('currency') {
-        <td class="px-6 py-4 text-teal-700 whitespace-nowrap text-center">
-          {{ user[col.key] ? (user[col.key] | currency) : '----' }}
-        </td>
-        }
-
-        @case ('badge') {
-        <td class="px-6 py-4 whitespace-nowrap text-center">
-          <span class="px-2 py-1 rounded text-xs" [class]="user[col.key] === 'admin'
-          ? 'bg-blue-50 text-blue-700'
-          : 'bg-amber-50 text-amber-700'">
-            {{ user[col.key] || '----' }}
-          </span>
-        </td>
-        }
-
-        @default {
-        <td class="px-6 py-4 whitespace-nowrap text-center">
-          {{ user[col.key] || '----' }}
-        </td>
-        }
-
-
-        }
-        }
-
-
-
-
-
-
-
-
-
-        <!-- actions -->
-        @if (actions()) {
-
-        <td class="px-6 py-4">
-          <div class="flex items-center justify-center gap-3">
-            @for (action of actions(); track $index) {
-
-            <button
-              class="text-red-400  hover:text-red-600 font-medium text-xs hover:underline cursor-pointer  whitespace-nowrap"
-              (click)="checkAction(action.name,user)">
-              <i [class]="action.icon"></i>
-              {{action?.name}}
-            </button>
-            }
-          </div>
-        </td>
-        }
-
-      </tr>
-      }
-    </tbody>
-
-  </table>
-  <div class="flex items-center my-5 justify-center">
-
-    <pagination-controls (pageChange)="pageChange($event)"></pagination-controls>
+    </table>
   </div>
 
   <!-- Pagination -->
+  <div class="flex items-center my-5 justify-center">
+    <pagination-controls (pageChange)="pageChange($event)"></pagination-controls>
+  </div>
 
 </div>

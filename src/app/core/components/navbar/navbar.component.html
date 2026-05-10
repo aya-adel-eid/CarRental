@@ -3,16 +3,16 @@
 
     <!-- Logo -->
     <a routerLink="/ShowCars" class="flex items-center gap-2">
-      <i class="fa-solid fa-car text-amber-800 text-lg"></i>
-      <span class="text-lg font-semibold text-amber-900">Car Rental</span>
+      <i class="fa-solid fa-car text-main-800 text-lg"></i>
+      <span class="text-lg font-semibold text-main-800">Car Rental</span>
     </a>
 
     <!-- Nav Links (desktop) -->
     <ul class="hidden md:flex items-center gap-6">
       @for (path of navbar; track $index) {
       <li>
-        <a [routerLink]="path.url" routerLinkActive="text-amber-800 font-semibold"
-          class="text-sm text-stone-500 hover:text-amber-800 transition-colors">
+        <a [routerLink]="path.url" routerLinkActive="'bg -amber-800 font-semibold'"
+          class="text-sm text-stone-500 hover:text-main-500 transition-colors">
           {{ path.name }}
         </a>
       </li>
@@ -93,13 +93,13 @@
       </div>
 
       <!-- User name -->
-      <span class="hidden md:block text-sm font-medium text-stone-700">
+      <!-- <span class="hidden md:block text-sm font-medium text-stone-700">
         {{ authServices.currentUser()}}
-      </span>
+      </span> -->
 
       <!-- Logout -->
       <button (click)="authServices.logOut()"
-        class="flex items-center cursor-pointer gap-1.5 text-sm font-medium text-amber-900 border border-amber-200 hover:bg-amber-50 px-3 py-1.5 rounded-lg transition-colors">
+        class="flex items-center cursor-pointer gap-1.5 text-sm font-medium text-main-700 border border-main-200 hover:bg-amber-50 px-3 py-1.5 rounded-lg transition-colors">
         Logout
         <i class="fa-solid fa-right-from-bracket text-xs"></i>
       </button>
@@ -121,8 +121,8 @@
     <ul class="flex flex-col gap-3">
       @for (path of navbar; track $index) {
       <li>
-        <a [routerLink]="path.url" routerLinkActive="text-amber-800 font-semibold" (click)="isMobileOpen.set(false)"
-          class="block text-sm text-stone-600 hover:text-amber-800 transition-colors">
+        <a [routerLink]="path.url" routerLinkActive="bg-main-500 text-white font-semibold"
+          (click)="isMobileOpen.set(false)" class="block text-sm text-gray-500 hover:text-main-600 transition-colors">
           {{ path.name }}
         </a>
       </li>
